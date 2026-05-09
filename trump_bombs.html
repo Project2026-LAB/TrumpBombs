@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trump Bombs</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6011916792645333" crossorigin="anonymous"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: linear-gradient(135deg, #0a0e27 0%, #16192b 100%); color: #e0e0e0; font-family: 'Segoe UI', sans-serif; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { font-size: 3em; background: linear-gradient(135deg, #ff6b6b, #ffd93d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #888; margin-bottom: 40px; }
+        .ad { background: #0f1428; border: 1px dashed #333; padding: 15px; text-align: center; color: #666; margin: 20px 0; min-height: 60px; }
+        .controls { display: flex; gap: 15px; margin: 30px 0; }
+        input { flex: 1; padding: 12px; background: #0f1428; border: 1px solid #333; color: #e0e0e0; border-radius: 8px; }
+        button { padding: 12px 25px; background: linear-gradient(135deg, #ff6b6b, #ffd93d); border: none; color: #0a0e27; font-weight: bold; cursor: pointer; border-radius: 8px; }
+        button:hover { opacity: 0.9; }
+        .results { margin-top: 30px; }
+        .quote-card { background: linear-gradient(135deg, #1a1f3a 0%, #16192b 100%); border-left: 4px solid #ff6b6b; padding: 25px; margin: 15px 0; border-radius: 10px; }
+        .quote-text { font-size: 1.3em; font-weight: bold; color: #ffd93d; margin-bottom: 12px; }
+        .quote-subject { color: #888; font-size: 0.9em; margin-bottom: 8px; }
+        .copy-btn { background: #0a0e27; border: 1px solid #ff6b6b; color: #ff6b6b; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 0.85em; }
+        .copy-btn:hover { background: #ff6b6b; color: #0a0e27; }
+        .no-results { text-align: center; color: #888; padding: 40px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Trump Bombs</h1>
+        <p class="subtitle">Searchable Trump Quotes Database</p>
+        
+        <div class="ad">📍 Ad Space #1 - 728x90 or 300x250</div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search by subject (e.g., Hillary, CNN, Fake News)">
+            <button onclick="search()">Search</button>
+            <button onclick="random()">Random Quote</button>
+        </div>
+
+        <div class="ad">📍 Ad Space #2 - 728x90 or 300x250</div>
+
+        <div class="results" id="results"></div>
+
+        <div class="ad">📍 Ad Space #3 - 728x90 or 300x250</div>
+    </div>
+
+    <script>
+        const quotes = [
+            {subject: 'Hillary', text: 'Such a nasty woman.'},
+            {subject: 'CNN', text: 'Fake News CNN.'},
+            {subject: 'Media', text: 'The media is the enemy of the people.'},
+            {subject: 'Democrats', text: 'Democrats want to destroy our country.'},
+            {subject: 'Jobs', text: 'We are bringing jobs back to America.'},
+            {subject: 'Economy', text: 'I built the greatest economy in history.'},
+            {subject: 'Immigration', text: 'Build that wall!'},
+            {subject: 'Biden', text: 'Sleepy Joe Biden.'},
+            {subject: 'Election', text: 'The election was stolen.'},
+            {subject: 'Trump', text: 'I am the best president ever.'},
+            {subject: 'Ratings', text: 'My ratings are tremendous.'},
+            {subject: 'Money', text: 'I am very, very rich.'},
+            {subject: 'Success', text: 'Everything I touch turns to gold.'},
+            {subject: 'Twitter', text: 'Twitter is dying under new ownership.'},
+            {subject: 'Polls', text: 'The polls are rigged.'},
+            {subject: 'Ukraine', text: 'Perfect phone call.'},
+            {subject: 'Russia', text: 'No collusion.'},
+            {subject: 'Impeachment', text: 'Total witch hunt and hoax.'},
+            {subject: 'Coronavirus', text: 'It will disappear like a miracle.'},
+            {subject: 'Testing', text: 'If we stop testing, cases would go down.'},
+            {subject: 'China', text: 'China ripped us off for years.'},
+            {subject: 'Trade', text: 'We won trade wars.'},
+            {subject: 'Tariffs', text: 'Tariffs are great for America.'},
+            {subject: 'Stock Market', text: 'Stock market at all time high.'},
+            {subject: 'Infrastructure', text: 'Infrastructure week.'},
+            {subject: 'MAGA', text: 'Make America Great Again!'},
+            {subject: 'Inauguration', text: 'Largest inauguration crowd ever.'},
+            {subject: 'Hands', text: 'Look at my hands, they are not small.'},
+            {subject: 'Beauty Pageant', text: 'I ran Miss Universe.'},
+            {subject: 'Apprentice', text: 'You are fired!'},
+            {subject: 'Golf', text: 'I have won many golf tournaments.'},
+            {subject: 'Watergate', text: 'This is worse than Watergate.'},
+            {subject: 'Mueller', text: 'No obstruction.'},
+            {subject: 'Barr', text: 'Bill Barr did a great job.'},
+            {subject: 'Supreme Court', text: 'I appointed three Supreme Court justices.'},
+            {subject: 'Roe v Wade', text: 'I overturned Roe v Wade.'},
+            {subject: 'Second Amendment', text: 'The Second Amendment is under attack.'},
+            {subject: 'Veterans', text: 'I did more for veterans than anyone.'},
+            {subject: 'Military', text: 'The military respects me tremendously.'},
+            {subject: 'NATO', text: 'NATO countries need to pay their fair share.'},
+            {subject: 'North Korea', text: 'We have a great relationship with North Korea.'},
+            {subject: 'Kim Jong Un', text: 'We fell in love.'},
+            {subject: 'Saudi Arabia', text: 'Saudi Arabia respects strength.'},
+            {subject: 'Israel', text: 'I moved the embassy to Jerusalem.'},
+            {subject: 'Palestinian', text: 'Peace to Prosperity plan.'},
+            {subject: 'Venezuela', text: 'Maduro is a dictator.'},
+            {subject: 'Afghanistan', text: 'I ended the forever wars.'},
+            {subject: 'Iraq', text: 'Iraq War was a disaster.'},
+            {subject: 'Syria', text: 'No boots on the ground in Syria.'},
+            {subject: 'ISIS', text: 'We defeated ISIS.'},
+            {subject: 'Soleimani', text: 'Eliminated Soleimani.'},
+            {subject: 'Iran', text: 'Maximum pressure on Iran.'},
+            {subject: 'Nuclear Deal', text: 'I withdrew from the Iran nuclear deal.'},
+            {subject: 'Paris Accord', text: 'I withdrew from the Paris Accord.'},
+            {subject: 'Climate', text: 'Global warming is a hoax.'},
+            {subject: 'Environment', text: 'We have the cleanest air and water.'},
+            {subject: 'Regulations', text: 'We cut regulations by 22 to 1.'},
+            {subject: 'Taxes', text: 'I cut taxes for everyone.'},
+            {subject: 'Deductions', text: 'Tax deductions for the middle class.'},
+            {subject: 'Obamacare', text: 'We repealed the individual mandate.'},
+            {subject: 'Healthcare', text: 'Healthcare will be beautiful.'},
+            {subject: 'Prescription Drugs', text: 'Lowest prescription drug prices.'},
+            {subject: 'Social Security', text: 'I protected Social Security.'},
+            {subject: 'Medicare', text: 'Medicare for all would be a disaster.'},
+            {subject: 'Education', text: 'Education is important to me.'},
+            {subject: 'Schools', text: 'School choice for all.'},
+            {subject: 'Student Debt', text: 'We are helping students.'},
+            {subject: 'University', text: 'I went to Wharton School of Business.'},
+            {subject: 'Father', text: 'My father was in the real estate business.'},
+            {subject: 'Mother', text: 'My mother was a beauty.'},
+            {subject: 'Children', text: 'My children are smart and successful.'},
+            {subject: 'Ivanka', text: 'If Ivanka were not my daughter...'},
+            {subject: 'Melania', text: 'My wife is beautiful.'},
+            {subject: 'Ex-wives', text: 'They were nice women.'},
+            {subject: 'Lawsuits', text: 'I have won many lawsuits.'},
+            {subject: 'Court', text: 'These judges are not fair to me.'},
+            {subject: 'Attorneys', text: 'I have the best attorneys.'},
+            {subject: 'Fake News', text: 'You are fake news.'},
+            {subject: 'Mainstream Media', text: 'Mainstream media is corrupt.'},
+            {subject: 'Fox News', text: 'Fox News is fair to me.'},
+            {subject: 'MSNBC', text: 'MSNBC is terrible.'},
+            {subject: 'New York Times', text: 'The New York Times writes fake news.'},
+            {subject: 'Washington Post', text: 'Washington Post is dishonest.'},
+            {subject: 'Journalists', text: 'Journalists are bad people.'},
+            {subject: 'Press', text: 'The press is the enemy.'},
+            {subject: 'Social Media', text: 'Social media is taking over.'},
+            {subject: 'Facebook', text: 'Facebook is destroying society.'},
+            {subject: 'Twitter', text: 'Twitter is censoring conservatives.'},
+            {subject: 'Google', text: 'Google is biased.'},
+            {subject: 'Apple', text: 'I use Apple products.'},
+            {subject: 'Amazon', text: 'Amazon pays no taxes.'},
+            {subject: 'Bezos', text: 'Jeff Bezos owns the Washington Post.'},
+            {subject: 'Jobs', text: 'We created millions of jobs.'},
+            {subject: 'Unemployment', text: 'Unemployment is at record lows.'},
+            {subject: 'Wages', text: 'Wages are up.'},
+            {subject: 'Farmers', text: 'Farmers love me.'},
+            {subject: 'Coal', text: 'Clean coal is the future.'},
+            {subject: 'Oil', text: 'We have beautiful oil.'},
+            {subject: 'Energy', text: 'Energy independence.'},
+            {subject: 'Environment', text: 'We have the cleanest environment.'},
+            {subject: 'Animals', text: 'I love animals.'},
+            {subject: 'Dogs', text: 'Dogs are great.'},
+            {subject: 'Cats', text: 'Cats are okay.'},
+            {subject: 'Wine', text: 'Trump Wine is great.'},
+            {subject: 'Steaks', text: 'Trump Steaks were the best.'},
+            {subject: 'University', text: 'Trump University was a success.'},
+            {subject: 'Casino', text: 'The casinos made tremendous money.'},
+            {subject: 'Bankruptcy', text: 'Strategic bankruptcy for business.'},
+            {subject: 'Debt', text: 'I borrowed at low rates.'},
+            {subject: 'Apprentice', text: 'The Apprentice was huge.'},
+            {subject: 'Ratings', text: 'My TV ratings were tremendous.'},
+            {subject: 'Celebrity', text: 'I am very famous.'},
+            {subject: 'Rich', text: 'I am incredibly rich.'},
+            {subject: 'Smart', text: 'I am very smart.'},
+            {subject: 'Winner', text: 'I love to win.'},
+            {subject: 'Loser', text: 'I hate losers.'},
+            {subject: 'Competition', text: 'Competition is great for business.'},
+            {subject: 'Deal Making', text: 'I am a deal maker.'},
+            {subject: 'Business', text: 'I built a business empire.'},
+            {subject: 'Real Estate', text: 'Real estate is my game.'},
+            {subject: 'Buildings', text: 'I built beautiful buildings.'},
+            {subject: 'Towers', text: 'Trump Towers are iconic.'},
+            {subject: 'Golf Courses', text: 'I own great golf courses.'},
+            {subject: 'Resorts', text: 'My resorts are luxurious.'},
+            {subject: 'Hotels', text: 'My hotels are fantastic.'},
+            {subject: 'Restaurants', text: 'I have quality restaurants.'},
+            {subject: 'Brands', text: 'The Trump brand is gold.'},
+            {subject: 'Merchandise', text: 'Trump products are quality.'},
+            {subject: 'Books', text: 'I wrote bestselling books.'},
+            {subject: 'TV Show', text: 'The Apprentice was a hit.'},
+            {subject: 'Presidency', text: 'I was the best president ever.'},
+            {subject: 'Term', text: 'My term was very successful.'},
+            {subject: 'Legacy', text: 'My legacy will be great.'},
+            {subject: 'Future', text: 'The future is bright.'},
+            {subject: 'Comeback', text: 'I am making a comeback.'},
+            {subject: 'Revenge', text: 'Revenge can be sweet.'},
+            {subject: 'Justice', text: 'Justice will be served.'},
+            {subject: 'Fraud', text: 'They committed election fraud.'},
+            {subject: 'Rigged', text: 'The system is rigged.'},
+            {subject: 'Steal', text: 'They tried to steal the election.'},
+            {subject: 'Truth', text: 'Truth is on my side.'},
+            {subject: 'Lies', text: 'They are lying about me.'},
+            {subject: 'Enemies', text: 'I have many enemies.'},
+            {subject: 'Friends', text: 'I have loyal friends.'},
+            {subject: 'Loyalty', text: 'Loyalty is important.'},
+            {subject: 'Trust', text: 'Trust me, I am great.'},
+            {subject: 'Respect', text: 'Everyone respects me.'},
+            {subject: 'Fear', text: 'They fear me.'},
+            {subject: 'Power', text: 'I have tremendous power.'},
+            {subject: 'Control', text: 'I am in control.'},
+            {subject: 'Strength', text: 'Strength is important.'},
+            {subject: 'Weakness', text: 'Weakness is not acceptable.'}
+        ];
+
+        function search() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const results = quotes.filter(q => q.subject.toLowerCase().includes(term));
+            displayResults(results);
+        }
+
+        function random() {
+            const q = quotes[Math.floor(Math.random() * quotes.length)];
+            displayResults([q]);
+        }
+
+        function displayResults(results) {
+            const div = document.getElementById('results');
+            if (results.length === 0) {
+                div.innerHTML = '<div class="no-results">No quotes found. Try another search.</div>';
+                return;
+            }
+            div.innerHTML = results.map(q => `
+                <div class="quote-card">
+                    <div class="quote-subject">About: ${q.subject}</div>
+                    <div class="quote-text">"${q.text}"</div>
+                    <button class="copy-btn" onclick="navigator.clipboard.writeText('${q.text}'); alert('Copied!');">Copy</button>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') search();
+        });
+    </script>
+</body>
+</html>
